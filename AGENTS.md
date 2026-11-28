@@ -157,3 +157,10 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
     `credentials_login_failed` with the reason when it falls back. Also: two processes attaching to
     the koha Chrome at once drop each other's CDP socket (`ConnectionClosedError: no close frame`),
     so never run two koha calls concurrently against port 9334.
+
+25. **Toolkit settings live in `~/.config/unitoolkit/env`, not in the MCP host's config.** The host
+    config (Hermes `config.yaml`) is write-protected against agents, and the CLI and cron scripts
+    never saw what was set there, so `LADOK_AUTOLOGIN` worked in one entry point and not the next.
+    `unitoolkit/__init__.py` reads `KEY=VALUE` lines from that file on import; the environment
+    still wins, `UNITOOLKIT_ENV_FILE` points elsewhere, an empty value reads nothing. Settings only:
+    secrets stay in `~/.secrets/`.
