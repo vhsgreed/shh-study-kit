@@ -30,8 +30,13 @@ PROXY_PASSWORD_FILE = os.path.expanduser(os.environ.get('CHAIN_UPSTREAM_PASSWORD
 # Chrome flags for the library profile. SameSite enforcement is off because the SSO hand-back
 # is a cross-site POST and Koha's CGISESSID is SameSite=Lax (dropped after a 2-minute grace
 # that two-factor outlasts). This profile holds no other sessions.
+# --headless=new belongs here, not only in the wrapper script: ensure_browser() builds its own argv
+# whenever KOHA_CHROME_SCRIPT is unset (that is how the MCP server and cron start the browser), and
+# without this flag a library window opened on Karl's desktop twice on 2026-11-30, once showing an
+# Entra sign-in page. KOHA_CHROME_HEADED=1 brings the window back for a one-off human sign-in.
 CHROME_FLAGS = ['--no-first-run', '--no-default-browser-check',
-                '--disable-features=SameSiteByDefaultCookies,CookiesWithoutSameSiteMustBeSecure']
+                '--disable-features=SameSiteByDefaultCookies,CookiesWithoutSameSiteMustBeSecure'] + (
+    [] if os.environ.get('KOHA_CHROME_HEADED', '0') == '1' else ['--headless=new'])
 
 
 def _chrome_cmd():

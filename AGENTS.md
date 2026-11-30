@@ -164,3 +164,12 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
     `unitoolkit/__init__.py` reads `KEY=VALUE` lines from that file on import; the environment
     still wins, `UNITOOLKIT_ENV_FILE` points elsewhere, an empty value reads nothing. Settings only:
     secrets stay in `~/.secrets/`.
+
+26. **Every browser this toolkit starts must be headless; the flag belongs in `CHROME_FLAGS`, not
+    only in the wrapper script.** `ensure_browser()` builds its own argv when `KOHA_CHROME_SCRIPT`
+    is unset, which is how the MCP server and cron start the library browser: patching only
+    `koha_chrome.sh` left the other path opening a window on Karl's desktop (2026-11-30, twice,
+    once landing on an Entra sign-in page). `CHROME_FLAGS` now carries `--headless=new`, and
+    `KOHA_CHROME_HEADED=1` is the only way to get a window back. A first login right after a
+    browser restart can fail with a Koha error page ("An error has occurred"): rerun and it works,
+    so retry once before reporting a fault.
