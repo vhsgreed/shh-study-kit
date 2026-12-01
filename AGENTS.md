@@ -182,3 +182,11 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
     `ladok_vakt/login.py` now navigates to the IdP once before the real login so the chain is
     cached first: both routes finish in under 3 s. Not worth reporting to SHH IT, since browsers
     self-heal and no student sees it.
+
+28. **The library login fails ~1 time in 10 because of the proxy, not the password.** The chain
+    proxy's sticky residential session leaks onto a second exit IP for roughly every tenth request
+    (measured 2026-12-01: 9 on 64.70.130.132, 1 on 98.162.65.100). Koha binds a session to the
+    client IP, so the POST lands from the wrong address and answers "An error has occurred" with
+    the login form again. `loans()` now retries the form login up to three times; three consecutive
+    runs then succeeded. Do not "fix" this by weakening the login check or reading the credentials
+    again: it is the exit IP.

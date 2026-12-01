@@ -605,9 +605,17 @@ def _form_login(p, user, password):
            marker="!!document.querySelector('#modalAuth, a[href*=opac-user]')")
     p.loop.run_until_complete(p.call('Page.reload', {'ignoreCache': True}))
     time.sleep(4)
-    if not p.eval("!!document.querySelector('#modalAuth input[name=login_userid]')"):
-        _click(p, 'a[href*="opac-user"]')
-        time.sleep(2)
+    # Two page states come back for opac-user.pl: the catalogue home with a login modal (10 inputs)
+    # and the plain login page (18 inputs). The click that opens the modal does not always land
+    # before the next step, and then LOGIN_JS sees no fields at all ("no form"), which is what made
+    # the 2026-12-01 runs fail while the same page loaded fine six times in a row by hand.
+    deadline = time.time() + 12
+    while time.time() < deadline:
+        if p.eval("!!document.querySelector('input[name=login_userid]')"):
+            break
+        if not p.eval("!!document.querySelector('#modalAuth input[name=login_userid]')"):
+            _click(p, 'a[href*="opac-user"]')
+        time.sleep(1)
     state = p.eval(LOGIN_JS % (json.dumps(user), json.dumps(password)))
     if getattr(p, 'last_error', ''):
         # A script error is not a submit. It was read as one until 2026-11-18, which turned
@@ -754,10 +762,19 @@ def loans(user=None, pin=None, timeout=60):
                 p.goto(USER, marker="!!document.querySelector('#modalAuth, #checkouts_table')")
                 if not user or not pin:
                     _no_credentials()
-                result = _form_login(p, user, pin)
-                raw = json.loads(p.eval(ACCOUNT_JS) or '{}')
+                # The residential chain proxy drops roughly one request in ten onto a different
+                # exit IP (measured 2026-12-01: 9 of 10 on one exit, 1 on another), and Koha binds
+                # a login to the client IP, so the POST comes back as "An error has occurred".
+                # That is a 10-30% failure rate per login, not a broken credential: retry.
+                result = ''
+                for attempt in (1, 2, 3):
+                    result = _form_login(p, user, pin)
+                    raw = json.loads(p.eval(ACCOUNT_JS) or '{}')
+                    if raw.get('logged_in'):
+                        break
+                    time.sleep(1.5)
                 if not raw.get('logged_in'):
-                    raise KohaError('library form login failed: %s' % result)
+                    raise KohaError('library form login failed after 3 attempts: %s' % result)
         out = _normalise_account(raw)
         out['user'] = (raw.get('user') or '').strip()[:200]
         return out
