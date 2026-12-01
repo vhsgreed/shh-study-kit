@@ -131,6 +131,28 @@ async def _login(cfg, route='picker', timeout=45.0):
             # rendered: a mouse event by coordinates then lands nowhere and Login is never
             # pressed. The autofill click needs the tab in front.
             await call('Page.bringToFront')
+            # Warm the IdP before the real navigation. SHH's IdP serves only its leaf certificate,
+            # so Chrome has to pull the intermediate over AIA (an http URL named in the
+            # certificate) on first contact. Paying that here costs a couple of seconds; letting
+            # it happen mid-login is what stalled the unattended 07:10 run twice on 2026-12-01,
+            # each time until the timeout, with "Your connection is not private" left in the tab.
+            # Any answer counts: the TLS handshake is the point, not the page.
+            if cfg.idp_entity:
+                try:
+                    await call('Page.navigate', {'url': cfg.idp_entity})
+                    warm_until = dt.datetime.now() + dt.timedelta(seconds=20)
+                    while dt.datetime.now() < warm_until:
+                        await asyncio.sleep(1.0)
+                        try:
+                            if await ev('document.readyState') == 'complete':
+                                break
+                        except Exception:
+                            continue                  # still navigating
+                    if os.environ.get('LADOK_LOGIN_TRACE'):
+                        print('  warm: idp contacted', flush=True)
+                except Exception as exc:              # a warm-up must never fail the login
+                    if os.environ.get('LADOK_LOGIN_TRACE'):
+                        print('  warm: skipped (%s)' % exc, flush=True)
             await call('Page.navigate', {'url': url})
             clicked = False
             clicks = 0

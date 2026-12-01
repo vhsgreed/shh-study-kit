@@ -173,3 +173,12 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
     `KOHA_CHROME_HEADED=1` is the only way to get a window back. A first login right after a
     browser restart can fail with a Koha error page ("An error has occurred"): rerun and it works,
     so retry once before reporting a fault.
+
+27. **SHH's IdP serves an incomplete TLS chain, and Chrome repairs it over AIA.** `swamid2.shh.se`
+    sends only its leaf certificate (RapidSSL TLS RSA CA G1 missing), so the first contact in a
+    fresh browser profile has to fetch the intermediate from `http://cacerts.rapidssl.com/...`.
+    When that fetch does not finish in time Chrome shows "Your connection is not private" and the
+    SAML login never completes (2026-12-01, 07:12: two 90 s timeouts, two error tabs left behind).
+    `ladok_vakt/login.py` now navigates to the IdP once before the real login so the chain is
+    cached first: both routes finish in under 3 s. Not worth reporting to SHH IT, since browsers
+    self-heal and no student sees it.
