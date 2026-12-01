@@ -190,3 +190,13 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
     the login form again. `loans()` now retries the form login up to three times; three consecutive
     runs then succeeded. Do not "fix" this by weakening the login check or reading the credentials
     again: it is the exit IP.
+
+29. **The media gallery (Kaltura) has no public URL: the token is the way in.** Every download URL is
+    signed with a short-lived Kaltura session `ks`, issued to the player inside Canvas. Asking the
+    CDN directly answers 404 (three manifest forms plus a hand-built playManifest URL, 2026-12-01),
+    which is why recordings looked undownloadable. `unitoolkit/mediagallery.py` opens the gallery in
+    the agent browser, reads the `ks` the app embeds in its own page source, then uses
+    `flavorAsset.getUrl` for a signed file. Two traps: the gallery is a **cross-site iframe**, so it
+    appears only in `Target.getTargets`, never in the tab's frame tree; and its player's requests do
+    not reach that tab's Network events, so the page source is the reliable place to find the token.
+    Use the agent browser (9233) here, never the library browser, and a fresh tab every time.

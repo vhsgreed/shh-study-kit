@@ -14,7 +14,8 @@ TOOLS = {}
 # Tools that write files next to the caller (course mirrors, extracted text, downloads). MCP's
 # readOnlyHint is about modifying the environment, so a local write counts: these are the only
 # tools that get readOnlyHint=false by default. Everything else only reads.
-LOCAL_WRITERS = ("mirror", "docs", "sharepoint_download", "programme", "onedrive", "fetch_sources")
+LOCAL_WRITERS = ("mirror", "docs", "sharepoint_download", "programme", "onedrive", "fetch_sources",
+                 "mediagallery")
 # Tools that change something a person would care about if an agent ran them unasked.
 DESTRUCTIVE = ("quiz",)          # quiz can submit graded answers
 
@@ -270,6 +271,32 @@ def fetch(url, origin):
 def sharepoint_download(share_url, out="~/courses/downloads"):
     from . import sharepoint
     return sharepoint.save_share(share_url, out)
+
+
+# --------------------------------------------------- Canvas media gallery (Kaltura)
+
+@tool("mediagallery",
+      "The course media gallery (Kaltura): the recorded lectures. action=list (every media item in "
+      "a course), download (fetch one recording to disk), captions (caption tracks, usually none, "
+      "so transcribe the audio instead). The media has no public URL: each download URL is signed "
+      "with a short-lived Kaltura session token that only the player inside Canvas gets, so this "
+      "reads that token from the signed-in agent browser first. download takes entry= (an 0_xxx id "
+      "or a title fragment) and out= (dir, default ~/courses/media; never overwrites). Read only "
+      "toward Canvas; the only write is the file you asked for.",
+      {"action": S, "course": {"type": "integer", "description": "Canvas course id, e.g. 2417"},
+       "entry": S, "out": S}, ["action", "course"])
+def mediagallery(action, course=0, entry="", out="~/courses/media"):
+    from . import mediagallery as mg
+    try:
+        if action == "list":
+            return {"course": course, "items": mg.entries(course)}
+        if action == "download":
+            return mg.download(course, entry, out=out)
+        if action == "captions":
+            return {"captions": mg.captions(entry)}
+        return {"error": "unknown action %r (list|download|captions)" % action}
+    except Exception as exc:                      # noqa: BLE001 - one shape for every failure
+        return {"error": "%s: %s" % (type(exc).__name__, exc)}
 
 
 # --------------------------------------------------- OneDrive / Office 365 (read only)

@@ -124,7 +124,14 @@ def ensure_browser(timeout=40):
 class _Page:
     """One CDP session against a page tab, synchronous on top of asyncio."""
 
-    def __init__(self):
+    events: list = []          # CDP events collected by call() when a caller opts in (mediagallery)
+
+    def __init__(self, cdp=None, fresh=False):
+        # Default: the library browser on 9334. The media gallery passes the agent browser (9233):
+        # it needs the Canvas session, not the library profile, and mixing the two silently
+        # navigated the wrong browser (2026-12-01).
+        self.cdp = (cdp or CDP).rstrip('/')
+        self.fresh = fresh      # open a new tab instead of driving whatever is in front
         import websockets  # noqa: F401  (checked here so the error names the dependency)
         self.loop = asyncio.new_event_loop()
 
@@ -140,14 +147,14 @@ class _Page:
 
     async def _open(self):
         import websockets
-        ver = json.load(urllib.request.urlopen(CDP + '/json/version', timeout=5))
+        ver = json.load(urllib.request.urlopen(self.cdp + '/json/version', timeout=5))
         self.ws = await websockets.connect(ver['webSocketDebuggerUrl'], max_size=None)
-        tabs = json.load(urllib.request.urlopen(CDP + '/json/list', timeout=5))
+        tabs = json.load(urllib.request.urlopen(self.cdp + '/json/list', timeout=5))
         pages = [t for t in tabs if t.get('type') == 'page']
-        target = pages[0]['id'] if pages else None
+        target = None if self.fresh else (pages[0]['id'] if pages else None)
         if target is None:
             target = json.load(urllib.request.urlopen(urllib.request.Request(
-                CDP + '/json/new?about:blank', method='PUT'), timeout=10))['id']
+                self.cdp + '/json/new?about:blank', method='PUT'), timeout=10))['id']
         res = await self.call('Target.attachToTarget', {'targetId': target, 'flatten': True})
         self.sid = res['sessionId']
         await self.call('Page.enable')
