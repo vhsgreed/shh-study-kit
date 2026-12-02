@@ -250,9 +250,52 @@ def _check_timeedit():
         '' if n else 'the link covers an old period: make a new one in TimeEdit')
 
 
+def _check_idp_pin():
+    """The agent Chrome pins the school IdP's public key, because the flatpak browser does not read
+    the host trust store and the IdP serves an incomplete chain. A renewal changes the key and the
+    pin then blocks the login, so compare the pinned value with the certificate actually served."""
+    import base64
+    import re
+    import socket
+    import ssl
+    from pathlib import Path
+    launcher = Path.home() / '.hermes' / 'profiles' / 'school-helper' / 'scripts' / 'agent_chrome.sh'
+    match = re.search(r'^IDP_PIN=([A-Za-z0-9+/=_-]+)', launcher.read_text(), re.M) \
+        if launcher.exists() else None
+    if not match:
+        return 'warn', 'no IdP pin in agent_chrome.sh', 'nothing pinned: Chrome relies on AIA fetching'
+    pin = match.group(1)
+    entity = os.environ.get('LADOK_IDP_ENTITY', 'https://swamid2.shh.se/idp/shibboleth')
+    host = entity.split('//', 1)[-1].split('/', 1)[0]
+    try:
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        with socket.create_connection((host, 443), timeout=10) as sock:
+            with ctx.wrap_socket(sock, server_hostname=host) as tls:
+                der = tls.getpeercert(binary_form=True) or b''
+        if not der:
+            raise ValueError('no certificate returned')
+        from cryptography.hazmat.primitives import serialization      # type: ignore
+        from cryptography import x509                                  # type: ignore
+        key = x509.load_der_x509_certificate(der).public_key()
+        raw = key.public_bytes(serialization.Encoding.DER,
+                               serialization.PublicFormat.SubjectPublicKeyInfo)
+        import hashlib
+        live = base64.b64encode(hashlib.sha256(raw).digest()).decode()
+    except ImportError:
+        return 'warn', 'cannot read the live certificate (python cryptography missing)', ''
+    except Exception as exc:  # noqa: BLE001
+        return 'warn', 'could not read %s certificate: %s' % (host, str(exc)[:80]), ''
+    if live == pin:
+        return 'ok', '%s pin matches the served certificate' % host, ''
+    return 'fail', '%s certificate changed: pin %s..., served %s...' % (host, pin[:10], live[:10]), \
+        'renew the pin in agent_chrome.sh (certificate renewed?) or the Ladok login will fail'
+
+
 CHECKS = [('canvas', _check_canvas), ('browser', _check_browser), ('ladok', _check_ladok),
           ('databases', _check_databases), ('library', _check_library),
-          ('timeedit', _check_timeedit)]
+          ('timeedit', _check_timeedit), ('idp_pin', _check_idp_pin)]
 
 
 def doctor(only=None):

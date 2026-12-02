@@ -200,3 +200,13 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
     appears only in `Target.getTargets`, never in the tab's frame tree; and its player's requests do
     not reach that tab's Network events, so the page source is the reliable place to find the token.
     Use the agent browser (9233) here, never the library browser, and a fresh tab every time.
+
+30. **The flatpak Chrome does not read the host trust store, so the IdP pin is not optional.** After
+    the RapidSSL intermediate was installed in `/etc/ssl/certs` (curl and openssl then verify the IdP
+    fine), the sandbox still had its own bundle: different md5 and no rapidssl entry, so Chrome kept
+    depending on AIA fetching and kept stalling at 07:12. `agent_chrome.sh` therefore passes
+    `--ignore-certificate-errors-spki-list=<sha256 of CN=swamid2.shh.se's public key>`, which trusts
+    exactly that key and expires with the certificate (2027-03-20). `doctor` now checks it as
+    `idp_pin`: a renewal changes the key, the check fails, and the pin must be recomputed, otherwise
+    the login breaks with no obvious cause. When checking for the anchor inside a cert bundle, grep the
+    base64 body, not "RapidSSL": bundled PEM files carry no subject text.
