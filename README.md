@@ -34,7 +34,7 @@ codex mcp add unitoolkit -- unitoolkit-mcp       # Codex
 ```
 
 For Hermes, Cursor or any other MCP client the command is `unitoolkit-mcp` (stdio). The server
-lists **eleven question-shaped tools** by default; `UNITOOLKIT_TOOLS=all` lists all 38, and every
+lists **eleven question-shaped tools** by default; `UNITOOLKIT_TOOLS=all` lists all 46, and every
 tool stays callable by name either way.
 
 ## Ask it this
@@ -49,6 +49,7 @@ tool stays callable by name either way.
 | "When is the seminar?" | `schedule query=1SPRY2` | TimeEdit, any course or student group, any period |
 | "Is a room free tomorrow?" | `free_rooms` | the TimeEdit booking guide, within the booking rules |
 | "Is the book in?" / "When are my books due?" | `library query=` / `library` | the catalogue, and the student's own account |
+| "Was the lecture recorded?" | `mediagallery action=list` | the course media gallery, with a download for anything not watched live |
 | "Something is broken" | `doctor` | every session and credential, each failing row with the human fix |
 
 ## What it covers
@@ -57,6 +58,7 @@ tool stays callable by name either way.
 |---|---|---|
 | **Canvas** | courses, assignments with rubrics, modules, pages, discussions, files, everything due, full-text search across a course and its documents | Any Canvas school (`CANVAS_BASE`). SHH disables the pages index; pages are read through module items. |
 | **Ladok** | course and exam registration windows, with days to open and close | Studentwebb has no API for students, so this reads the same endpoints the page does, on the student's own session. |
+| **Media gallery (Kaltura)** | the course's recorded lectures, listable and downloadable | Every download URL is signed with a session token the player inside Canvas receives, so this reads that token from the signed-in browser first; asking the CDN directly is a 404. |
 | **TimeEdit** | any course code's or student group's schedule for any period; the student-bookable rooms and their free gaps | The public guide needs no login. The room list needs the school SSO once, then it is cached. |
 | **Library (Koha)** | catalogue search, availability per copy, own loans with due dates, holds, fines | Needs a browser; where the library drops your IP, also a proxy (below). |
 | **Databases** | CINAHL and PsycInfo (EBSCOhost), Cochrane, Web of Science, plus PubMed and Libris | Everything subscription sits behind the school's OCLC EZproxy: one sign-in covers all of them. |

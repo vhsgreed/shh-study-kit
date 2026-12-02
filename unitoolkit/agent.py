@@ -259,11 +259,26 @@ def _check_idp_pin():
     import socket
     import ssl
     from pathlib import Path
-    launcher = Path.home() / '.hermes' / 'profiles' / 'school-helper' / 'scripts' / 'agent_chrome.sh'
-    match = re.search(r'^IDP_PIN=([A-Za-z0-9+/=_-]+)', launcher.read_text(), re.M) \
-        if launcher.exists() else None
+    # The pin lives in whatever launcher starts the agent browser. UNITOOLKIT_CHROME_LAUNCHER names
+    # it; otherwise the two common layouts are tried. No launcher, no pin: that is a warning, not a
+    # failure, because a setup that reaches its IdP directly needs neither.
+    candidates = [os.environ.get('UNITOOLKIT_CHROME_LAUNCHER', '')] + [
+        str(Path.home() / '.hermes' / 'profiles' / 'school-helper' / 'scripts' / 'agent_chrome.sh'),
+        str(Path.home() / 'bin' / 'agent_chrome.sh'),
+        str(Path.home() / '.local' / 'bin' / 'agent_chrome.sh'),
+    ]
+    match = None
+    for cand in [c for c in candidates if c]:
+        try:
+            match = re.search(r'^IDP_PIN=([A-Za-z0-9+/=_-]+)', Path(cand).read_text(), re.M)
+        except OSError:
+            continue
+        if match:
+            break
     if not match:
-        return 'warn', 'no IdP pin in agent_chrome.sh', 'nothing pinned: Chrome relies on AIA fetching'
+        return 'warn', 'no IdP pin in any chrome launcher', \
+            'set UNITOOLKIT_CHROME_LAUNCHER to the launcher that starts the agent browser, or ignore ' \
+            'this check if your IdP serves a complete certificate chain'
     pin = match.group(1)
     entity = os.environ.get('LADOK_IDP_ENTITY', 'https://swamid2.shh.se/idp/shibboleth')
     host = entity.split('//', 1)[-1].split('/', 1)[0]

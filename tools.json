@@ -14,6 +14,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "today",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -28,6 +35,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "doctor",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -53,6 +67,13 @@
     "query"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "schedule",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -70,6 +91,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "free_rooms",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -87,6 +115,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "library",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -101,6 +136,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "ladok_windows",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -111,6 +153,13 @@
    "properties": {},
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "courses",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -134,6 +183,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "discussions",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -153,6 +209,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "announcements",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -176,6 +239,13 @@
     "file_id"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "canvas_file",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -186,6 +256,13 @@
    "properties": {},
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "upcoming",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -208,6 +285,13 @@
     "course"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "mirror",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
   }
  },
  {
@@ -227,6 +311,13 @@
     "path"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "canvas_get",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -247,6 +338,13 @@
     "assignment"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "assignment",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -257,6 +355,13 @@
    "properties": {},
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "login_check",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -273,6 +378,13 @@
     "url"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "page",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -293,6 +405,13 @@
     "origin"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "fetch",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -312,6 +431,152 @@
     "share_url"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "sharepoint_download",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "mediagallery",
+  "description": "The course media gallery (Kaltura): the recorded lectures. action=list (every media item in a course), download (fetch one recording to disk), captions (caption tracks, usually none, so transcribe the audio instead). The media has no public URL: each download URL is signed with a short-lived Kaltura session token that only the player inside Canvas gets, so this reads that token from the signed-in agent browser first. download takes entry= (an 0_xxx id or a title fragment) and out= (dir, default ~/courses/media; never overwrites). Read only toward Canvas; the only write is the file you asked for.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "action": {
+     "type": "string"
+    },
+    "course": {
+     "type": "integer",
+     "description": "Canvas course id, e.g. 2417"
+    },
+    "entry": {
+     "type": "string"
+    },
+    "out": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "action",
+    "course"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "title": "mediagallery",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "onedrive",
+  "description": "The student's OneDrive and files shared with them in the school's Office 365, read only, via the signed-in agent browser. action=status|ls|shared|recent|search|download. ls takes path= (own drive) or drive_id+item_id (any folder); shared takes query= (name or owner filter); search takes query=; download takes name= or drive_id+item_id, plus out= (dir, default ~/courses/onedrive; never overwrites).",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "action": {
+     "type": "string"
+    },
+    "path": {
+     "type": "string"
+    },
+    "query": {
+     "type": "string"
+    },
+    "name": {
+     "type": "string"
+    },
+    "drive_id": {
+     "type": "string"
+    },
+    "item_id": {
+     "type": "string"
+    },
+    "out": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "action"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "title": "onedrive",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "quiz",
+  "description": "Canvas New Quizzes (the self-correcting 'Självrättande test'): read the question on screen, answer it, move between questions. action=state|answer|submit|close. url= is the assignment URL (needed the first time; later calls reuse the open attempt). position=N goes to question N first. answer: choice= option label text (case-insensitive substring; join several with | for multiple-answer questions, the boxes are set to exactly that set) or text= for fill-in-the-blank. Every answer returns the question read back, so you see what stuck. Answers save server-side as you go. submit needs confirm=true and cannot be undone. Needs the signed-in agent browser and the optional playwright extra.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "action": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    },
+    "position": {
+     "type": "integer"
+    },
+    "choice": {
+     "type": "string"
+    },
+    "text": {
+     "type": "string"
+    },
+    "confirm": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "action"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "title": "quiz",
+   "readOnlyHint": false,
+   "destructiveHint": true,
+   "idempotentHint": false,
+   "openWorldHint": true
+  }
+ },
+ {
+  "name": "token",
+  "description": "Canvas access token: status (installed? accepted by Canvas? days left), create (mint a new one through the signed-in browser, verify it, install it; days=90 default) and verify. The value is written to ~/.secrets/CANVAS_TOKEN with 0600 and is never printed.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "action": {
+     "type": "string"
+    },
+    "days": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "action"
+   ],
+   "additionalProperties": false
+  },
+  "annotations": {
+   "title": "token",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -353,6 +618,13 @@
     "query"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "search",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -387,6 +659,13 @@
     "course"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "docs",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
   }
  },
  {
@@ -403,6 +682,13 @@
     "course"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "surface",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -417,6 +703,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "programme",
+   "readOnlyHint": false,
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true
   }
  },
  {
@@ -433,6 +726,13 @@
     "url"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "timeedit",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -452,6 +752,13 @@
     "q"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "koha_search",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -468,6 +775,13 @@
     "biblionumber"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "koha_item",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -478,6 +792,13 @@
    "properties": {},
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "koha_loans",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -488,6 +809,13 @@
    "properties": {},
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "koha_open_login",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -502,6 +830,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "koha_wait_login",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -512,6 +847,13 @@
    "properties": {},
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "koha_status",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -522,6 +864,13 @@
    "properties": {},
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "db_list",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -536,6 +885,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "db_status",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -556,6 +912,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "db_search",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -570,6 +933,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "db_detail",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -584,6 +954,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "db_open",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -601,6 +978,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "db_fulltext",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -626,6 +1010,13 @@
     "query"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "find_sources",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -645,6 +1036,13 @@
     "doi"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "apa",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -668,6 +1066,13 @@
    },
    "required": [],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "registry",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -687,6 +1092,13 @@
     "query"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "pubmed",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -706,6 +1118,13 @@
     "query"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "libris",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -729,6 +1148,13 @@
     "query"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "refs_search",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  },
  {
@@ -748,6 +1174,13 @@
     "url"
    ],
    "additionalProperties": false
+  },
+  "annotations": {
+   "title": "refs_page",
+   "readOnlyHint": true,
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true
   }
  }
 ]
