@@ -2,6 +2,8 @@
 import json
 import re
 
+import pytest
+
 from unitoolkit import mediagallery as mg
 
 
@@ -64,3 +66,50 @@ def test_ks_regex_finds_embedded_token():
     html = '{"inAppMessaging":{"ks":"%s"},"partnerId":328}' % ks
     m = re.search(r'ks["\']?\s*[:=]\s*["\']([A-Za-z0-9_\-]{60,})', html)
     assert m and m.group(1) == ks
+
+def _fake_download(monkeypatch, api, tmp_path):
+    """Drive download() with a stubbed Kaltura API and a stubbed file transfer."""
+    monkeypatch.setattr(mg, 'entries', lambda cid: [
+        {'entry_id': '0_cuhcodyn', 'title': 'Läkemedelsanvändning del 2 HT26',
+         'url': 'https://kaf/media/x/0_cuhcodyn/865673'}])
+    monkeypatch.setattr(mg, '_ks_from', lambda url: 'ks-token')
+    monkeypatch.setattr(mg, '_api', api)
+
+    class Body:
+        def read(self, n=-1):
+            return b'' if getattr(self, 'done', False) else (setattr(self, 'done', True) or b'x' * 32)
+        def __enter__(self):
+            return self
+        def __exit__(self, *a):
+            return False
+
+    monkeypatch.setattr(mg.urllib.request, 'urlopen', lambda *a, **k: Body())
+    return mg.download(2417, 'del 2', out=str(tmp_path))
+
+
+def test_an_error_string_is_retried_and_the_second_answer_used(monkeypatch, tmp_path):
+    """Kaltura answered 'ENTRY_ID_NOT_FOUND' once and the correct object on the next try."""
+    calls = {'baseEntry': 0}
+
+    def api(ks, **params):
+        if params.get('service') == 'baseEntry':
+            calls['baseEntry'] += 1
+            if calls['baseEntry'] == 1:
+                return 'ENTRY_ID_NOT_FOUND'
+            return {'name': 'Läkemedelsanvändning del 2 HT26', 'msDuration': 3682000}
+        if params.get('action') == 'getByEntryId':
+            return [{'id': '1', 'status': 2, 'fileExt': 'mp4', 'size': 10, 'height': 360,
+                     'width': 640}]
+        return 'https://cdn/kaltura/file.mp4'
+
+    out = _fake_download(monkeypatch, api, tmp_path)
+    assert out['bytes'] == 32 and out['duration_s'] == 3682
+
+
+def test_a_persistent_error_string_raises_gallery_error_not_attribute_error(monkeypatch, tmp_path):
+    def api(ks, **params):
+        return 'SERVICE_FORBIDDEN'
+
+    with pytest.raises(mg.GalleryError) as exc:
+        _fake_download(monkeypatch, api, tmp_path)
+    assert 'SERVICE_FORBIDDEN' in str(exc.value)

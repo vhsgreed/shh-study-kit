@@ -89,6 +89,23 @@ def _api(ks, **params):
         raise GalleryError('Kaltura answered non-JSON: %s' % body[:200])
 
 
+def _api_checked(ks, what, expect, **params):
+    """_api, but a Kaltura error string becomes a GalleryError instead of an AttributeError.
+
+    Kaltura answers some failures with a bare JSON string ("ENTRY_ID_NOT_FOUND") rather than an
+    object, so `for f in flavors` walked the characters and raised "'str' object has no attribute
+    'get'", which says nothing about the cause. These calls are also flaky: the same entry that
+    answers an error string answers correctly on the next attempt, so one retry is made.
+    """
+    last = None
+    for attempt in range(2):
+        got = _api(ks, **params)
+        if isinstance(got, expect):
+            return got
+        last = got
+    raise GalleryError('%s failed: Kaltura said %r' % (what, last))
+
+
 def _ensure_canvas():
     """Canvas drops the session after a browser restart; re-enter through SAML like the other
     readers do, otherwise every gallery call lands on the shh.se front page."""
@@ -177,8 +194,10 @@ def download(course_id, entry, out=None, quality='small'):
         raise GalleryError('no media matching %r in course %s; %d items: %s'
                            % (entry, course_id, len(items), ', '.join(i['title'] for i in items[:6])))
     ks = _ks_from(hit['url'])
-    info = _api(ks, service='baseEntry', action='get', entryId=hit['entry_id'])
-    flavors = _api(ks, service='flavorAsset', action='getByEntryId', entryId=hit['entry_id']) or []
+    info = _api_checked(ks, 'baseEntry.get', dict, service='baseEntry', action='get',
+                        entryId=hit['entry_id'])
+    flavors = _api_checked(ks, 'flavorAsset.getByEntryId', list, service='flavorAsset',
+                           action='getByEntryId', entryId=hit['entry_id'])
     flavor = _pick(flavors, quality)
     src = _api(ks, service='flavorAsset', action='getUrl', id=flavor['id'])
     if not isinstance(src, str) or not src.startswith('http'):
