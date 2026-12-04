@@ -645,6 +645,23 @@ def registry_lookup(system=None, institution=None, status=None, text=None):
     return {"count": len(rows), "last_run": registry.load().get("last_run"), "rows": rows}
 
 
+@tool("probe",
+      "Test a school's systems with no account at all: does Canvas, TimeEdit, Koha or Moodle answer "
+      "at the expected address and look like itself, and is the school's identity provider in "
+      "SWAMID. Returns one row per system with the status and what was tried. With write=true the "
+      "rows go into registry.json marked 'public probe', which is reachability and not a working "
+      "adapter. Use it to add a school nobody here has an account at.",
+      {"school": S, "write": B}, ["school"],
+      annotations={"readOnlyHint": False})
+def probe_school(school, write=False):
+    from . import probe
+    result = probe.probe_school(school)
+    if write:
+        data = probe.merge(probe.load_registry(), result)
+        result["written_to"] = probe.save(data)
+    return result
+
+
 @tool("pubmed", "Search PubMed. Returns PMID, title, journal, year, authors, DOI.",
       {"query": S, "max": I}, ["query"])
 def pubmed(query, max=10):

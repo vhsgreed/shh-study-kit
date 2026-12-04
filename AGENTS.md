@@ -210,3 +210,17 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
     `idp_pin`: a renewal changes the key, the check fails, and the pin must be recomputed, otherwise
     the login breaks with no obvious cause. When checking for the anchor inside a cert bundle, grep the
     base64 body, not "RapidSSL": bundled PEM files carry no subject text.
+- `probe` writes registry rows without any account, so it must never look more confident than it is:
+  a row it writes carries `verified_by: "public probe"` and a gotcha saying reachability is not a
+  working adapter. Four verdicts only: 200 plus the product's markers is `ok`; 200 that is some other
+  page is `fail`; 403/412/429/503 is `partial` (a bot wall proves the system is there, not that the
+  adapter works); no answer or 404 everywhere writes nothing, because a wrong guess at an address is
+  not evidence about the school. Rows already confirmed with an account are never touched
+  (`_account_verified`: any probe name not starting with `public:`).
+- Reading a web answer has three traps that each produced a false verdict in one afternoon: read more
+  than 200 kB (the SWAMID metadata is 636 kB and the truncated copy reported KI as absent from the
+  federation, because its entry sat past the cut); never cache a document that does not end with its
+  closing tag; and expect 412 from TimeEdit's CDN for any non-browser request, which is not a fault.
+- When a tool rewrites `registry.json`, keep the committed formatting (two-space indent) and never
+  re-sort institutions or deployments: a sort moved SHH's whole block and buried the real change in
+  117 deleted lines.

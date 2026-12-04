@@ -81,6 +81,36 @@ $ curl -s https://raw.githubusercontent.com/vhsgreed/shh-study-kit/master/regist
 Any school can be added with its own rows. `scripts/registry_check.py` does the testing and
 `scripts/smoke.py` holds the probes; rows without probes stay `untested` rather than pretending.
 
+### Probing a school nobody here has an account at
+
+We hold one account, at one school, so the registry could only ever be honest about Sophiahemmet.
+`probe` closes most of that gap with checks that need no account:
+
+```console
+$ python -m unitoolkit probe school=ki
+$ python -m unitoolkit probe school=ki write=true     # appends the rows to registry.json
+```
+
+It looks for Canvas, TimeEdit, Koha and Moodle at the addresses each school usually uses, reads the
+answer, and checks the page is really that product rather than a parking page or a proxy error. It
+also checks the school's identity provider against the SWAMID federation metadata. Then it writes a
+row only for what it actually saw, marked `verified_by: "public probe"`, and one
+`needs_student_confirmation` list naming the systems behind a login (Ladok, SharePoint, OneDrive, the
+media gallery, EZproxy) so nobody mistakes reachability for a working adapter. Rows already confirmed
+with an account are never overwritten.
+
+The verdicts are deliberately narrow:
+
+| Seen | Written | Why |
+|---|---|---|
+| 200 and the product's own markers | `ok` | it is there and it answers |
+| 200 but a different page | `fail` | something else now lives at that address |
+| 403, 412, 429, 503 | `partial` | a bot wall: the system is there, a plain request cannot confirm it |
+| nothing answered, or 404 everywhere | no row | that says nothing about the school, only about our guess at the address |
+
+`tests/test_probe.py` runs every verdict against a fake network, so the logic is checked without
+touching a school.
+
 ## What it refuses
 
 - **Nothing is written.** No submissions, no registrations, no bookings, no renewals, no
