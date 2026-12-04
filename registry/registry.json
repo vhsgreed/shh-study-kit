@@ -377,7 +377,7 @@
         {
           "id": "ki/canvas",
           "system": "canvas",
-          "url": "https://ki.instructure.com/login/canvas",
+          "url": "https://ki.instructure.com",
           "probes": [
             "public: canvas reachability"
           ],
@@ -423,7 +423,7 @@
         {
           "id": "lu/canvas",
           "system": "canvas",
-          "url": "https://lu.instructure.com/login/canvas",
+          "url": "https://lu.instructure.com",
           "probes": [
             "public: canvas reachability"
           ],
@@ -469,7 +469,7 @@
         {
           "id": "uu/canvas",
           "system": "canvas",
-          "url": "https://uu.instructure.com/login/canvas",
+          "url": "https://uu.instructure.com",
           "probes": [
             "public: canvas reachability"
           ],
@@ -515,7 +515,7 @@
         {
           "id": "gu/canvas",
           "system": "canvas",
-          "url": "https://gu.instructure.com/login/canvas",
+          "url": "https://gu.instructure.com",
           "probes": [
             "public: canvas reachability"
           ],
@@ -561,7 +561,7 @@
         {
           "id": "hb/canvas",
           "system": "canvas",
-          "url": "https://hb.instructure.com/login/canvas",
+          "url": "https://hb.instructure.com",
           "probes": [
             "public: canvas reachability"
           ],
@@ -592,7 +592,7 @@
         {
           "id": "du/canvas",
           "system": "canvas",
-          "url": "https://du.instructure.com/login/canvas",
+          "url": "https://du.instructure.com",
           "probes": [
             "public: canvas reachability"
           ],
@@ -637,7 +637,7 @@
         {
           "id": "his/canvas",
           "system": "canvas",
-          "url": "https://his.instructure.com/login/canvas",
+          "url": "https://his.instructure.com",
           "probes": [
             "public: canvas reachability"
           ],
@@ -724,12 +724,12 @@
       "id": "rkh",
       "name": "Röda Korsets Högskola",
       "country": "SE",
-      "sso": "no identity provider for rkh.se in SWAMID metadata",
+      "sso": "SWAMID (http://adfs.rkh.se/adfs/services/trust)",
       "deployments": [
         {
           "id": "rkh/canvas",
           "system": "canvas",
-          "url": "https://rkh.instructure.com/login/canvas",
+          "url": "https://rkh.instructure.com",
           "probes": [
             "public: canvas reachability"
           ],
@@ -775,7 +775,7 @@
         {
           "id": "mdu/canvas",
           "system": "canvas",
-          "url": "https://canvas.mdu.se/login/canvas",
+          "url": "https://canvas.mdu.se",
           "probes": [
             "public: canvas reachability"
           ],
@@ -785,6 +785,591 @@
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
           ]
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "kth",
+      "name": "KTH Kungliga Tekniska högskolan",
+      "country": "SE",
+      "sso": "SWAMID (https://saml.sys.kth.se/idp/shibboleth)",
+      "deployments": [
+        {
+          "id": "kth/canvas",
+          "system": "canvas",
+          "url": "https://kth.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "kth/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/kth/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "chalmers",
+      "name": "Chalmers tekniska högskola",
+      "country": "SE",
+      "sso": "SWAMID (http://idp.chalmers.se/adfs/services/trust)",
+      "deployments": [
+        {
+          "id": "chalmers/canvas",
+          "system": "canvas",
+          "url": "https://chalmers.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "chalmers/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/chalmers/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "hhs",
+      "name": "Handelshögskolan i Stockholm",
+      "country": "SE",
+      "sso": "SWAMID (http://fds.idp.hhs.se/adfs/services/trust)",
+      "deployments": [
+        {
+          "id": "hhs/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/hhs/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "sbs",
+      "name": "Stockholm Business School (SU)",
+      "country": "SE",
+      "sso": "SWAMID (https://idp.it.su.se/idp/shibboleth)",
+      "deployments": [
+        {
+          "id": "sbs/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/su/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "su",
+      "name": "Stockholms universitet",
+      "country": "SE",
+      "sso": "SWAMID (https://connect.eduid.se/sunet)",
+      "deployments": [
+        {
+          "id": "su/canvas",
+          "system": "canvas",
+          "url": "https://su.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "su/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/su/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "miun",
+      "name": "Mittuniversitetet",
+      "country": "SE",
+      "sso": "SWAMID (https://miunidp.miun.se/idp/shibboleth)",
+      "deployments": [
+        {
+          "id": "miun/canvas",
+          "system": "canvas",
+          "url": "https://miun.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "miun/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/miun/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        },
+        {
+          "id": "miun/koha",
+          "system": "koha",
+          "url": "https://koha.miun.se",
+          "probes": [
+            "public: koha reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "mdh",
+      "name": "Mälardalens universitet (mdh)",
+      "country": "SE",
+      "sso": "SWAMID (https://idp.mdh.se/idp/shibboleth)",
+      "deployments": [
+        {
+          "id": "mdh/canvas",
+          "system": "canvas",
+          "url": "https://mdh.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "kau",
+      "name": "Karlstads universitet",
+      "country": "SE",
+      "sso": "SWAMID (https://weblogin.kau.se/idp/shibboleth)",
+      "deployments": [
+        {
+          "id": "kau/canvas",
+          "system": "canvas",
+          "url": "https://kau.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "kau/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/kau/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        },
+        {
+          "id": "kau/moodle",
+          "system": "moodle",
+          "url": "https://moodle.kau.se/login/index.php",
+          "probes": [
+            "public: moodle reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "umu",
+      "name": "Umeå universitet",
+      "country": "SE",
+      "sso": "SWAMID (http://adfs.umu.se/adfs/services/trust)",
+      "deployments": [
+        {
+          "id": "umu/canvas",
+          "system": "canvas",
+          "url": "https://umu.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "umu/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/umu/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "ltu",
+      "name": "Luleå tekniska universitet",
+      "country": "SE",
+      "sso": "SWAMID (https://idp.ltu.se/idp/shibboleth)",
+      "deployments": [
+        {
+          "id": "ltu/canvas",
+          "system": "canvas",
+          "url": "https://ltu.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "ltu/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/ltu/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "hv",
+      "name": "Högskolan Väst",
+      "country": "SE",
+      "sso": "SWAMID (http://adfs.hv.se/adfs/services/trust)",
+      "deployments": [
+        {
+          "id": "hv/canvas",
+          "system": "canvas",
+          "url": "https://hv.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "hv/koha",
+          "system": "koha",
+          "url": "https://koha.hv.se",
+          "probes": [
+            "public: koha reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "hhj",
+      "name": "Hälsohögskolan i Jönköping",
+      "country": "SE",
+      "sso": "SWAMID (http://adfs.ju.se/adfs/services/trust)",
+      "deployments": [
+        {
+          "id": "hhj/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/ju/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
+        }
+      ],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "oru",
+      "name": "Örebro universitet",
+      "country": "SE",
+      "sso": "SWAMID (https://shib-idp-1.oru.se/idp/shibboleth)",
+      "deployments": [],
+      "last_public_probe": "2026-12-04",
+      "needs_student_confirmation": [
+        "ladok",
+        "sharepoint",
+        "onedrive",
+        "mediagallery",
+        "ezproxy",
+        "viva-engage"
+      ]
+    },
+    {
+      "id": "liu",
+      "name": "Linköpings universitet",
+      "country": "SE",
+      "sso": "SWAMID (http://fs.liu.se/adfs/services/trust)",
+      "deployments": [
+        {
+          "id": "liu/canvas",
+          "system": "canvas",
+          "url": "https://liu.instructure.com",
+          "probes": [
+            "public: canvas reachability"
+          ],
+          "status": "ok",
+          "last_verified": "2026-12-04",
+          "verified_by": "public probe",
+          "gotchas": [
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ]
+        },
+        {
+          "id": "liu/timeedit",
+          "system": "timeedit",
+          "url": "https://cloud.timeedit.net/liu/web/",
+          "probes": [
+            "public: timeedit reachability"
+          ],
+          "status": "partial",
+          "last_verified": "2026-12-04",
+          "gotchas": [
+            "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
+            "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
+          ],
+          "verified_by": "public probe"
         }
       ],
       "last_public_probe": "2026-12-04",

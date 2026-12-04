@@ -58,6 +58,18 @@ SCHOOLS = {
     'umu': {'name': 'Umeå universitet', 'domain': 'umu.se', 'timeedit_org': 'umu'},
     'liu': {'name': 'Linköpings universitet', 'domain': 'liu.se', 'timeedit_org': 'liu'},
     'su': {'name': 'Stockholms universitet', 'domain': 'su.se', 'timeedit_org': 'su'},
+    'kth': {'name': 'KTH Kungliga Tekniska högskolan', 'domain': 'kth.se', 'timeedit_org': 'kth'},
+    'chalmers': {'name': 'Chalmers tekniska högskola', 'domain': 'chalmers.se',
+                 'timeedit_org': 'chalmers'},
+    'hhs': {'name': 'Handelshögskolan i Stockholm', 'domain': 'hhs.se', 'timeedit_org': 'hhs'},
+    'sbs': {'name': 'Stockholm Business School (SU)', 'domain': 'sbs.su.se',
+            'timeedit_org': 'su'},
+    'miun': {'name': 'Mittuniversitetet', 'domain': 'miun.se', 'timeedit_org': 'miun'},
+    'mdh': {'name': 'Mälardalens universitet (mdh)', 'domain': 'mdh.se', 'timeedit_org': 'mdh'},
+    'kau': {'name': 'Karlstads universitet', 'domain': 'kau.se', 'timeedit_org': 'kau'},
+    'ltu': {'name': 'Luleå tekniska universitet', 'domain': 'ltu.se', 'timeedit_org': 'ltu'},
+    'hv': {'name': 'Högskolan Väst', 'domain': 'hv.se', 'timeedit_org': 'hv'},
+    'hhj': {'name': 'Hälsohögskolan i Jönköping', 'domain': 'ju.se', 'timeedit_org': 'ju'},
 }
 
 REQUIRES_LOGIN = ('ladok', 'sharepoint', 'onedrive', 'mediagallery', 'ezproxy', 'viva-engage')
@@ -86,9 +98,10 @@ def _candidates(system, cfg):
     """URLs worth trying for one system at one school, most likely first."""
     c, d = cfg['code'], cfg['domain']
     if system == 'canvas':
-        return ['https://%s.instructure.com/login/canvas' % c,
-                'https://canvas.%s/login/canvas' % d,
-                'https://%s/canvas/login/canvas' % d]
+        # Hosts, not pages: the login page is served generically by Instructure for any subdomain
+        # that exists, so the school is confirmed through its API instead (see _canvas_answer).
+        return ['https://%s.instructure.com' % c, 'https://canvas.%s' % d,
+                'https://%s/canvas' % d]
     if system == 'timeedit':
         org = cfg.get('timeedit_org') or c
         return ['https://cloud.timeedit.net/%s/web/' % org,
@@ -114,6 +127,23 @@ def _fingerprint(system, body):
     return False
 
 
+def _canvas_answer(code, body):
+    """What a Canvas host is, judged by /api/v1/accounts.
+
+    A school that runs Canvas answers 401 with {"status":"unauthenticated"}: the domain exists and
+    wants a login. An Instructure subdomain that no school has claimed answers 404 "domain not
+    found", and a half-configured one answers 500. The login page cannot tell these apart, because
+    Instructure serves a generic page for any subdomain that resolves.
+    """
+    if code == 401 and 'unauthenticated' in (body or '').lower():
+        return 'ok', 'the Canvas API answers 401 unauthenticated: this school runs Canvas'
+    if code == 404 and 'domain not found' in (body or '').lower():
+        return 'none', 'no school has claimed this Canvas address'
+    if code == 200:
+        return 'ok', 'the Canvas API answered 200'
+    return 'none', 'answered %s without looking like a Canvas tenant' % (code or 'nothing')
+
+
 def check_system(system, cfg, fetch=None):
     """Probe one system at one school. Returns a row dict in the registry's vocabulary."""
     fetch = fetch or _default_fetch
@@ -123,6 +153,14 @@ def check_system(system, cfg, fetch=None):
                 'detail': 'no account-free check defined'}
     seen, wrong_page, walled = [], False, False
     for url in urls:
+        if system == 'canvas':
+            code, body = fetch(url.rstrip('/') + '/api/v1/accounts',
+                               headers={'Accept': 'application/json'})
+            seen.append('%s -> %s' % (url, code or 'no answer'))
+            verdict, why = _canvas_answer(code, body)
+            if verdict == 'ok':
+                return {'system': system, 'status': 'ok', 'url': url, 'detail': why, 'tried': seen}
+            continue                      # not this school's address: try the next candidate
         headers = {'Origin': 'https://cloud.timeedit.net', 'Referer': 'https://cloud.timeedit.net/'} \
             if system == 'timeedit' else None
         code, body = fetch(url, headers=headers)
@@ -173,8 +211,15 @@ def swimid_entry(code, domain, fetch=None):
                 pass
         else:
             return {'status': 'untested', 'detail': 'SWAMID metadata unavailable (%s)' % code_}
-    pattern = r'entityID="https://[^"]*\b%s[^"]*"' % re.escape(code)
-    hit = re.search(pattern, xml) or re.search(r'entityID="https://[^"]*\b%s[^"]*"' % re.escape(domain), xml)
+    # http as well as https: Chalmers and Umeå publish their entityIDs unencrypted from ADFS.
+    # And one level up as well: a department shares the university's provider (sbs.su.se -> su.se).
+    parent = '.'.join(domain.split('.')[-2:])
+    names = [code, domain] + ([parent] if parent != domain else [])
+    hit = None
+    for name in names:
+        hit = re.search(r'entityID="https?://[^"]*\b%s[^"]*"' % re.escape(name), xml)
+        if hit:
+            break
     if hit:
         return {'status': 'ok', 'detail': hit.group(0)}
     return {'status': 'fail', 'detail': 'no identity provider for %s in SWAMID metadata' % domain}

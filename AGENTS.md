@@ -224,3 +224,13 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
 - When a tool rewrites `registry.json`, keep the committed formatting (two-space indent) and never
   re-sort institutions or deployments: a sort moved SHH's whole block and buried the real change in
   117 deleted lines.
+- Canvas cannot be confirmed from its login page: Instructure serves a generic page for any subdomain
+  that resolves, so `sbs.instructure.com` and `hhs.instructure.com` read as schools when they are not
+  (they answered the generic login page, then 500 from the API). Judge a Canvas host by
+  `/api/v1/accounts`: 401 `{"status":"unauthenticated"}` means the school is there, 404 `domain not
+  found` means nobody claimed the address, 500 means half-configured. One request per candidate, and
+  the answer is unambiguous.
+- SWAMID entityIDs are not all https and not always on the school's own domain: Chalmers and Umeå
+  publish `http://idp.chalmers.se/adfs/services/trust` and `http://adfs.umu.se/...`, and a department
+  (`sbs.su.se`) is federated through the university's provider. Match `https?://` and try the parent
+  domain, or a whole class of schools reads as absent from the federation.

@@ -91,9 +91,14 @@ $ python -m unitoolkit probe school=ki
 $ python -m unitoolkit probe school=ki write=true     # appends the rows to registry.json
 ```
 
-It looks for Canvas, TimeEdit, Koha and Moodle at the addresses each school usually uses, reads the
-answer, and checks the page is really that product rather than a parking page or a proxy error. It
-also checks the school's identity provider against the SWAMID federation metadata. Then it writes a
+It looks for Canvas, TimeEdit, Koha and Moodle at the addresses each school usually uses and checks
+the answer is really that product rather than a parking page or a proxy error. Canvas is judged
+through its own API (`/api/v1/accounts`): a school that runs it answers 401 "unauthenticated", an
+address no school has claimed answers 404 "domain not found", and a half-configured subdomain
+answers 500, so the login page - which Instructure serves generically for any subdomain - decides
+nothing. It also checks the school's identity provider against the SWAMID federation metadata,
+accepting the plain-http entityIDs some schools publish from ADFS and the parent university's
+provider for a department's domain. Then it writes a
 row only for what it actually saw, marked `verified_by: "public probe"`, and one
 `needs_student_confirmation` list naming the systems behind a login (Ladok, SharePoint, OneDrive, the
 media gallery, EZproxy) so nobody mistakes reachability for a working adapter. Rows already confirmed

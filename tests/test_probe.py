@@ -5,7 +5,9 @@ import pytest
 
 from unitoolkit import probe
 
-CANVAS_HTML = '<html><title>Log In to Canvas</title><p>instructure</p></html>'
+CANVAS_401 = '{"status":"unauthenticated","errors":[{"message":"user authorization required"}]}'
+CANVAS_404 = '{"message":"domain not found"}'
+CANVAS_500 = '<!DOCTYPE html><html><head><title>Oops</title></head></html>'
 TIMEEDIT_HTML = '<html><title>TimeEdit</title><p>schema</p></html>'
 KOHA_HTML = '<html><title>Koha online catalog</title></html>'
 MOODLE_HTML = '<html><title>Moodle</title><p>login</p></html>'
@@ -26,29 +28,36 @@ def fake(routes, calls=None):
 
 
 def test_canvas_found_at_the_expected_host():
-    fetch = fake({'https://ki.instructure.com/login/canvas': (200, CANVAS_HTML)},
-                 calls := [])
+    fetch = fake({'https://ki.instructure.com/api/v1/accounts': (401, CANVAS_401)}, calls := [])
     row = probe.check_system('canvas', {'code': 'ki', 'domain': 'ki.se'}, fetch=fetch)
     assert row['status'] == 'ok'
-    assert row['url'] == 'https://ki.instructure.com/login/canvas'
+    assert row['url'] == 'https://ki.instructure.com'
     assert len(calls) == 1, 'stops at the first candidate that answers'
+    assert calls[0][0].endswith('/api/v1/accounts'), 'the API decides, not the login page'
 
 
 def test_canvas_falls_through_to_the_next_host():
     calls = []
-    fetch = fake({'https://xx.instructure.com/login/canvas': (404, 'no such school'),
-                  'https://canvas.example.se/login/canvas': (200, CANVAS_HTML)}, calls)
+    fetch = fake({'https://xx.instructure.com/api/v1/accounts': (404, CANVAS_404),
+                  'https://canvas.example.se/api/v1/accounts': (401, CANVAS_401)}, calls)
     row = probe.check_system('canvas', {'code': 'xx', 'domain': 'example.se'}, fetch=fetch)
     assert row['status'] == 'ok'
-    assert row['url'] == 'https://canvas.example.se/login/canvas', 'second candidate is tried'
-    assert len(calls) == 2, 'stops once one answers' 
+    assert row['url'] == 'https://canvas.example.se', 'second candidate is tried'
+    assert len(calls) == 2, 'stops once one answers'
+
+
+def test_a_half_configured_subdomain_is_not_a_school():
+    """An Instructure subdomain that answers 500 is not a tenant: this was a false ok in the batch."""
+    fetch = fake({'https://hhs.instructure.com/api/v1/accounts': (500, CANVAS_500)})
+    row = probe.check_system('canvas', {'code': 'hhs', 'domain': 'hhs.se'}, fetch=fetch)
+    assert row['status'] == 'untested'
 
 
 def test_404_everywhere_is_untested_not_a_verdict_on_the_school():
     """Wrong addresses tell us nothing about whether the school has the system."""
-    fetch = fake({'https://xx.instructure.com/login/canvas': (404, 'not found'),
-                  'https://canvas.xx.se/login/canvas': (404, 'not found'),
-                  'https://xx.se/canvas/login/canvas': (404, 'not found')})
+    fetch = fake({'https://xx.instructure.com/api/v1/accounts': (404, CANVAS_404),
+                  'https://canvas.xx.se/api/v1/accounts': (404, CANVAS_404),
+                  'https://xx.se/canvas/api/v1/accounts': (404, CANVAS_404)})
     row = probe.check_system('canvas', {'code': 'xx', 'domain': 'xx.se'}, fetch=fetch)
     assert row['status'] == 'untested'
     assert 'no candidate answered' in row['detail']
@@ -105,6 +114,20 @@ def test_swamid_membership_found_and_missing(tmp_path, monkeypatch):
     assert (tmp_path / 'swamid-idp.xml').exists(), 'metadata is cached for the week'
 
 
+def test_swamid_accepts_http_entity_ids_and_the_parent_domain(tmp_path, monkeypatch):
+    """Chalmers and Umeå publish http:// entityIDs; a department inherits the university's."""
+    monkeypatch.setattr(probe, 'CACHE_DIR', tmp_path)
+    xml = ('<md:EntitiesDescriptor>'
+           '<md:EntityDescriptor entityID="http://idp.chalmers.se/adfs/services/trust">'
+           '</md:EntityDescriptor>'
+           '<md:EntityDescriptor entityID="https://idp3.it.su.se/idp/shibboleth">'
+           '</md:EntityDescriptor></md:EntitiesDescriptor>')
+    fetch = fake({probe.SWAMID_URL: (200, xml)})
+    assert probe.swimid_entry('chalmers', 'chalmers.se', fetch=fetch)['status'] == 'ok'
+    assert probe.swimid_entry('sbs', 'sbs.su.se', fetch=fetch)['status'] == 'ok', 'parent domain'
+    assert probe.swimid_entry('zz', 'zz.se', fetch=fetch)['status'] == 'fail'
+
+
 def test_swamid_cache_is_used_without_asking_again(tmp_path, monkeypatch):
     monkeypatch.setattr(probe, 'CACHE_DIR', tmp_path)
     (tmp_path / 'swamid-idp.xml').write_text(SWAMID_XML)
@@ -116,7 +139,7 @@ def test_swamid_cache_is_used_without_asking_again(tmp_path, monkeypatch):
 
 def test_full_probe_reports_login_systems_as_untested(tmp_path, monkeypatch):
     monkeypatch.setattr(probe, 'CACHE_DIR', tmp_path)
-    fetch = fake({'https://ki.instructure.com/login/canvas': (200, CANVAS_HTML),
+    fetch = fake({'https://ki.instructure.com/api/v1/accounts': (401, CANVAS_401),
                   'https://cloud.timeedit.net/ki/web/': (200, TIMEEDIT_HTML),
                   probe.SWAMID_URL: (200, SWAMID_XML)})
     res = probe.probe_school('ki', fetch=fetch)
@@ -131,7 +154,7 @@ def test_full_probe_reports_login_systems_as_untested(tmp_path, monkeypatch):
 
 def test_merge_adds_rows_and_marks_them_public_probe(tmp_path, monkeypatch):
     monkeypatch.setattr(probe, 'CACHE_DIR', tmp_path)
-    fetch = fake({'https://ki.instructure.com/login/canvas': (200, CANVAS_HTML),
+    fetch = fake({'https://ki.instructure.com/api/v1/accounts': (401, CANVAS_401),
                   probe.SWAMID_URL: (200, SWAMID_XML)})
     res = probe.probe_school('ki', fetch=fetch)
     data = probe.merge({'schema': 'unitoolkit-registry/1', 'institutions': []}, res)
