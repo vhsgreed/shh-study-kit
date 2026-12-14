@@ -130,7 +130,7 @@
           "system": "canvas",
           "url": "https://shh.instructure.com",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "probes": [
             "canvas upcoming"
           ],
@@ -146,7 +146,7 @@
           "system": "ladok",
           "url": "https://www.student.ladok.se/student/app/studentwebb/",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "probes": [
             "ladok windows"
           ],
@@ -162,7 +162,7 @@
           "system": "timeedit",
           "url": "https://cloud.timeedit.net/shh/web/student/",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "probes": [
             "timeedit course",
             "timeedit rooms"
@@ -176,8 +176,8 @@
           "id": "shh/koha",
           "system": "koha",
           "url": "https://biblioteket.shh.se",
-          "status": "ok",
-          "last_verified": "2026-12-07",
+          "status": "fail",
+          "last_verified": "2026-12-14",
           "probes": [
             "library catalogue"
           ],
@@ -195,8 +195,8 @@
           "id": "shh/ezproxy",
           "system": "ezproxy",
           "url": "https://shh.idm.oclc.org",
-          "status": "ok",
-          "last_verified": "2026-12-07",
+          "status": "fail",
+          "last_verified": "2026-12-14",
           "probes": [
             "cinahl search",
             "psycinfo search",
@@ -227,7 +227,7 @@
           "system": "sharepoint",
           "url": "https://shh365.sharepoint.com/sites/Minasidor-Student",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "probes": [
             "sharepoint portal"
           ],
@@ -242,7 +242,7 @@
           "system": "onedrive",
           "url": "https://shh365-my.sharepoint.com/",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "adapter": "unitoolkit/onedrive.py (tool: onedrive)",
           "probes": [
             "onedrive shared"
@@ -287,7 +287,7 @@
           "system": "pubmed",
           "url": "https://eutils.ncbi.nlm.nih.gov",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "probes": [
             "pubmed"
           ],
@@ -298,7 +298,7 @@
           "system": "crossref",
           "url": "https://doi.org",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "probes": [
             "apa from doi"
           ],
@@ -320,7 +320,7 @@
           "system": "vardhandboken",
           "url": "https://www.vardhandboken.se",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "probes": [
             "vardhandboken search"
           ],
@@ -346,7 +346,7 @@
           "system": "viss",
           "url": "https://viss.nu",
           "status": "ok",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "probes": [
             "viss page"
           ],
@@ -382,7 +382,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -396,7 +396,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -428,7 +428,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -442,7 +442,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -474,7 +474,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -488,7 +488,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -520,7 +520,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -534,7 +534,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -566,7 +566,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -597,7 +597,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -611,7 +611,7 @@
             "public: koha reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -642,7 +642,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -656,7 +656,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -671,7 +671,7 @@
             "public: koha reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -702,7 +702,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -734,7 +734,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -748,7 +748,7 @@
             "public: moodle reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -780,7 +780,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -811,7 +811,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -825,7 +825,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -857,7 +857,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -871,7 +871,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -903,7 +903,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -935,7 +935,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -967,7 +967,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -981,7 +981,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1013,7 +1013,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1027,7 +1027,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1042,7 +1042,7 @@
             "public: koha reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1073,7 +1073,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1104,7 +1104,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1118,7 +1118,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1133,7 +1133,7 @@
             "public: moodle reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1165,7 +1165,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1179,7 +1179,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1211,7 +1211,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1225,7 +1225,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1257,7 +1257,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1271,7 +1271,7 @@
             "public: koha reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1302,7 +1302,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1350,7 +1350,7 @@
             "public: canvas reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "verified_by": "public probe",
           "gotchas": [
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1364,7 +1364,7 @@
             "public: timeedit reachability"
           ],
           "status": "fail",
-          "last_verified": "2026-12-07",
+          "last_verified": "2026-12-14",
           "gotchas": [
             "Answers a bot wall to plain requests: answers a bot wall (403/412) to a plain request: reachable, but only a real browser can confirm it",
             "Reachability only: the login page was not passed, so no data was read. A student at this school has to confirm the adapter."
@@ -1383,5 +1383,5 @@
       ]
     }
   ],
-  "last_run": "2026-12-07"
+  "last_run": "2026-12-14"
 }
